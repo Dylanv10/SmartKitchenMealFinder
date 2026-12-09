@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Kitchen | Meal Finder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">🍳</span>
+            <div>
+                <h1>Smart Kitchen</h1>
+                <p>YOUR PERSONAL MEAL FINDER</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="status-dot"></span>
+            <span>Kitchen Assistant</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">WELCOME TO YOUR KITCHEN</p>
+                <h2>What's cooking today?</h2>
+                <p>Find delicious meals using ingredients you already have.</p>
+            </div>
+            <div class="welcome-icon">🥗</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">🥕</span>
+                <div>
+                    <p>Pantry Ingredients</p>
+                    <h3 id="ingredient-count">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🍽️</span>
+                <div>
+                    <p>Meal Ideas</p>
+                    <h3 id="meal-count">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">👨‍🍳</span>
+                <div>
+                    <p>Your Profile</p>
+                    <h3 id="profile-name">Guest</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR INGREDIENTS</p>
+                        <h2>My Pantry</h2>
+                    </div>
+                    <span class="heading-icon">🧺</span>
+                </div>
+
+                <form id="ingredient-form" class="ingredient-form">
+                    <input
+                        type="text"
+                        id="ingredient-input"
+                        placeholder="Add an ingredient..."
+                        required
+                    >
+                    <button type="submit">+ Add</button>
+                </form>
+
+                <div id="pantry-list" class="pantry-list">
+                    <p class="empty-message">Your pantry is empty. Add some ingredients!</p>
+                </div>
+
+                <div class="pantry-tip">
+                    💡 Add ingredients you currently have to get better recommendations.
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">PERSONALIZATION</p>
+                        <h2>Food Preferences</h2>
+                    </div>
+                    <span class="heading-icon">⚙️</span>
+                </div>
+
+                <label for="dietary-input">Dietary preferences</label>
+                <input
+                    type="text"
+                    id="dietary-input"
+                    placeholder="Example: vegetarian, low carb"
+                >
+
+                <label for="disliked-input">Ingredients to avoid</label>
+                <input
+                    type="text"
+                    id="disliked-input"
+                    placeholder="Example: mushrooms, onions"
+                >
+
+                <label for="meals-input">Preferred meals</label>
+                <input
+                    type="text"
+                    id="meals-input"
+                    placeholder="Example: dinner, lunch"
+                >
+
+                <button id="save-preferences" class="secondary-button">
+                    Save Preferences
+                </button>
+            </div>
+
+        </section>
+
+        <section class="panel recommendations-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">POWERED BY YOUR PANTRY</p>
+                    <h2>Discover Your Next Meal</h2>
+                    <p>Find recipes based on the ingredients you already have.</p>
+                </div>
+                <span class="heading-icon">✨</span>
+            </div>
+
+            <div class="search-controls">
+                <div>
+                    <label for="meal-type">Meal type</label>
+                    <select id="meal-type">
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner" selected>Dinner</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="max-results">Number of results</label>
+                    <select id="max-results">
+                        <option value="3">3 meals</option>
+                        <option value="5" selected>5 meals</option>
+                        <option value="10">10 meals</option>
+                    </select>
+                </div>
+
+                <button id="find-meals" class="primary-button">
+                    ✨ Find My Meals
+                </button>
+            </div>
+
+            <div id="recommendation-message"></div>
+            <div id="recommendations" class="recipe-grid">
+                <div class="empty-recipes">
+                    <span>🍽️</span>
+                    <h3>Your next favorite meal is waiting!</h3>
+                    <p>Add pantry ingredients and click Find My Meals.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Smart Kitchen & Meal Finder | Powered by TheMealDB</p>
+            <p>Find more meals. Waste less food. Cook smarter.</p>
+        </footer>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
