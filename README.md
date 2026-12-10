@@ -21,7 +21,7 @@ The application is organized into three main service modules:
 2. User Pantry Service: Manages user profiles, pantry ingredients, and food preferences.
 3. Meal Planner Service: Compares pantry ingredients with recipes and generates meal recommendations.
 
-The services communicate using JSON through REST API endpoints. SQLite is used to store user and pantry information.
+The application uses REST API endpoints to receive requests and return JSON responses. The service modules handle the application's business logic. SQLite is used to store user and pantry information.
 
 ## Installation
 
@@ -29,25 +29,25 @@ The services communicate using JSON through REST API endpoints. SQLite is used t
 2. Open the project folder in a terminal.
 3. Create a virtual environment:
 
-   python -m venv .venv
+   `python -m venv .venv`
 
 4. Activate the virtual environment:
 
-   Linux:
-   source .venv/bin/activate
+   **Linux:**
+   `source .venv/bin/activate`
 
-   Windows:
-   .venv\Scripts\activate
+   **Windows PowerShell:**
+   `.\.venv\Scripts\Activate.ps1`
 
 5. Install the dependencies:
 
-   pip install -r requirements.txt
+   `pip install -r requirements.txt`
 
 ## Running the Application
 
 From the main project folder, run:
 
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+`python -m uvicorn app.main:app --host 0.0.0.0 --port 8000`
 
 Open the application in a web browser:
 
@@ -77,7 +77,7 @@ The project uses Pytest and FastAPI's test client.
 
 To run the automated tests, use:
 
-pytest -v
+`python -m pytest -v`
 
 ## Project Goal
 
